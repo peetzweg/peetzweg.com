@@ -10,7 +10,8 @@
   },
   "private": true,
   "dependencies": {
-    "lochkarte": "workspace:*"
+    "lochkarte": "workspace:*",
+    "db": "workspace:*"
   },
   "peerDependencies": {
     "clsx": "^2.1.0",

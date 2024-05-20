@@ -10,21 +10,16 @@
   },
   "private": true,
   "dependencies": {
-    "@visx/axis": "^3.3.0",
-    "@visx/grid": "^3.3.0",
-    "@visx/group": "^3.3.0",
-    "@visx/responsive": "^3.0.0",
-    "@visx/scale": "^3.3.0",
-    "@visx/shape": "^3.0.0",
+    "lochkarte": "workspace:*",
+    "db": "workspace:*"
+  },
+  "peerDependencies": {
     "clsx": "^2.1.0",
-    "d3-array": "^3.2.4",
     "react": "18.2.0",
     "react-dom": "18.2.0",
     "react-is": "18.2.0"
   },
   "devDependencies": {
-    "@astrojs/react": "^3.0.4",
-    "@types/d3-array": "^3.0.5",
     "@types/react": "18.2.24",
     "@types/react-dom": "18.2.9",
     "@types/react-is": "18.2.2",

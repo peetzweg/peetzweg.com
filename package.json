@@ -6,7 +6,10 @@
     "dev": "pnpm --filter www dev",
     "build": "pnpm --filter www build",
     "preview": "pnpm --filter www preview",
-    "postinstall": "pnpm --filter 'lib-*' build"
+    "postinstall": "pnpm --filter 'lib-*' build",
+    "images:strip": "sh scripts/image-metadata.sh strip",
+    "images:check": "sh scripts/image-metadata.sh check",
+    "prepare": "git config core.hooksPath .githooks 2>/dev/null || true"
   },
   "private": true,
   "dependencies": {},

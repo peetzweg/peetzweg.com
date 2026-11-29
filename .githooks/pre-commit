@@ -1,0 +1,20 @@
+#!/bin/sh
+# Strips location, capture time and device info from staged images and videos before they land in
+# this public repo. Installed by `pnpm install` (the root `prepare` script sets core.hooksPath).
+set -eu
+
+staged=$(git diff --cached --name-only --diff-filter=ACMR |
+  grep -iE '\.(jpe?g|png|webp|gif|avif|heic|heif|tiff?|mp4|mov|m4v|webm)$' || true)
+[ -z "$staged" ] && exit 0
+
+if ! command -v exiftool >/dev/null 2>&1; then
+  echo "pre-commit: images are staged but exiftool is missing, so their metadata can't be stripped." >&2
+  echo "Install it with: brew install exiftool" >&2
+  exit 1
+fi
+
+echo "$staged" | while IFS= read -r file; do
+  sh scripts/image-metadata.sh strip "$file" >/dev/null
+  git add -- "$file"
+done
+echo "$staged" | tr '\n' '\0' | xargs -0 sh scripts/image-metadata.sh check

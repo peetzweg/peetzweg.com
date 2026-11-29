@@ -4,6 +4,7 @@
 
 FROM node:24.22.1-alpine AS build
 RUN corepack enable
+RUN apk add --no-cache exiftool
 WORKDIR /repo
 # apps/www/tsconfig.json extends tsconfig.base.json, so the type check needs it too.
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml tsconfig.base.json ./
@@ -11,6 +12,9 @@ COPY apps/www/package.json apps/www/
 # The root postinstall builds libs/*, which the site doesn't use.
 RUN pnpm install --frozen-lockfile --filter www... --ignore-scripts
 COPY apps/www apps/www
+# Refuse to ship photos that still say where and when they were taken (see scripts/image-metadata.sh).
+COPY scripts/image-metadata.sh scripts/
+RUN sh scripts/image-metadata.sh check apps/www
 RUN pnpm --filter www build
 
 FROM node:24.22.1-alpine

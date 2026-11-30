@@ -89,14 +89,17 @@ function Home() {
             <ul>
               {featured
                 .filter((project) => project.group === group)
-                .map(({ href, icon, tagline, title }) => (
+                .map(({ href, icon, iconDark, tagline, title }) => (
                   <li key={title}>
                     <a
                       href={href}
                       rel={href.startsWith('/') ? undefined : 'noreferrer'}
                       target={href.startsWith('/') ? undefined : '_blank'}
                     >
-                      <img alt="" height={icon.height} loading="lazy" src={icon.src} width={icon.width} />
+                      <picture>
+                        {iconDark && <source media="(prefers-color-scheme: dark)" srcSet={iconDark.src} />}
+                        <img alt="" height={icon.height} loading="lazy" src={icon.src} width={icon.width} />
+                      </picture>
                       <span className="tl-featured-name">{title}</span>
                       <span className="tl-featured-line">{tagline}</span>
                     </a>

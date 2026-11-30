@@ -1,0 +1,31 @@
+#!/bin/sh
+# Runs the layout checks (apps/www/tests) before pushing commits that touch the site, so a broken
+# layout never reaches the branch Coolify deploys. Builds the working tree, takes about 30 seconds.
+# Installed by `pnpm install` (the root `prepare` script sets core.hooksPath).
+set -eu
+
+zero=0000000000000000000000000000000000000000
+site_changed=no
+while read -r _local_ref local_sha _remote_ref remote_sha; do
+  [ "$local_sha" = "$zero" ] && continue
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha" 2>/dev/null; then
+    site_changed=yes
+  elif git diff --name-only "$remote_sha" "$local_sha" | grep -q '^apps/www/'; then
+    site_changed=yes
+  fi
+done
+[ "$site_changed" = no ] && exit 0
+
+if [ ! -d apps/www/node_modules/@playwright/test ]; then
+  echo "pre-push: the site changed but its dependencies aren't installed. Run: pnpm install" >&2
+  exit 1
+fi
+
+echo "pre-push: the site changed, running the layout checks (pnpm --filter www test:layout)…"
+if ! pnpm --filter www test:layout >/tmp/peetzweg-layout.log 2>&1; then
+  grep -E '✘|Error:|Expected|Received|wraps onto' /tmp/peetzweg-layout.log | head -30 >&2
+  echo "pre-push: layout checks failed. Full log: /tmp/peetzweg-layout.log" >&2
+  echo "Screenshots: apps/www/test-results/" >&2
+  exit 1
+fi
+echo "pre-push: layout checks passed."

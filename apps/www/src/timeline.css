@@ -137,15 +137,16 @@
   }
 }
 
-/* Lets the icon inside <picture> stay a grid item of the link. */
+/* The <picture> is the grid item, so a dark-mode <source> inside it never takes a cell of its own. */
 .tl-featured picture {
-  display: contents;
-}
-
-.tl-featured img {
+  display: block;
   grid-row: span 2;
   align-self: start;
   margin-top: 0.125rem;
+}
+
+.tl-featured img {
+  display: block;
   width: 2.5rem;
   height: 2.5rem;
   border-radius: 0.5625rem;

@@ -11,7 +11,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "PORT=4321 node .output/server/index.mjs",
     "media:sizes": "node scripts/timeline-media-sizes.mjs",
-    "tweets:pull": "node scripts/timeline-tweets.mjs"
+    "tweets:pull": "node scripts/timeline-tweets.mjs",
+    "test:layout": "pnpm build && playwright test"
   },
   "private": true,
   "dependencies": {
@@ -30,6 +31,7 @@
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
+    "@playwright/test": "^1.65.1",
     "@tanstack/router-cli": "^1.167.21",
     "@types/node": "^24",
     "@types/p5": "^1.7.6",

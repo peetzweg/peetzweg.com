@@ -137,6 +137,11 @@
   }
 }
 
+/* Lets the icon inside <picture> stay a grid item of the link. */
+.tl-featured picture {
+  display: contents;
+}
+
 .tl-featured img {
   grid-row: span 2;
   align-self: start;

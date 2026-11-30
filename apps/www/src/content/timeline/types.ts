@@ -132,5 +132,15 @@ export type TimelineIndex = {
 /** An entry just before or after another, linked below an entry's page. */
 export type Neighbour = { path: string; title: string };
 
-/** A project at the top of the homepage. `href` is its own site, or its timeline page without one. */
-export type Featured = { title: string; tagline: string; href: string; icon: Image; group: 'products' | 'upcoming' };
+/**
+ * A project at the top of the homepage. `href` is its own site, or its timeline page without one.
+ * `iconDark` replaces `icon` in dark mode, for icons without a background of their own.
+ */
+export type Featured = {
+  title: string;
+  tagline: string;
+  href: string;
+  icon: Image;
+  iconDark?: Image;
+  group: 'products' | 'upcoming';
+};

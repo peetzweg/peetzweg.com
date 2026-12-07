@@ -196,6 +196,7 @@ const projects: TimelineEntry[] = [
   project('2026-11-08', 'QR Code Pocket', 'Every QR code in one offline app: tickets, boarding passes, bookings, loyalty cards and Wi-Fi. It reads the details for you.', { href: 'https://peetzweg.github.io/qr-code-pocket/', repo: 'qr-code-pocket' }),
   project('2026-11-20', 'speak', 'Like the Mac’s say command, but with the best open text-to-speech model, running on your own machine. For people and for agents.', { repo: 'speak', stars: 1 }),
   project('2026-11-20', 'peetzweg.com, redesigned', 'From a gradient circle with a list of links to one timeline of everything I made, wrote and saved, with a page for each entry.', { href: 'https://peetzweg.com', repo: 'peetzweg.com' }),
+  project('2026-12-01', 'Open Cost Split', 'Split group expenses with a local-first app and CLI. Open protocol, no accounts, no lock-in.', { href: 'https://opencostsplit.app', repo: 'opencostsplit' }),
 ];
 
 /** Days with Kindle activity, from the reading log behind /punchcard. */
